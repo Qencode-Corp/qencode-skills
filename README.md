@@ -37,7 +37,7 @@ This repo is a self-hosted Claude Code marketplace. Two commands in any Claude C
 
 The first registers this repo as a marketplace named `qencode`. The second installs the `qencode-skills` plugin from it.
 
-On install, Claude Code will also prompt you to approve adding the `qencode` MCP server pointing at `https://mcp-qa.qencode.com/mcp`. On first tool use the browser opens for the OAuth handshake (no API key in client config — see `.mcp.json`).
+On install, Claude Code will also prompt you to approve adding the `qencode` MCP server pointing at `https://mcp.qencode.com/mcp`. On first tool use the browser opens for the OAuth handshake (no API key in client config — see `.mcp.json`).
 
 ### Updating
 
@@ -65,7 +65,7 @@ When iterating on the plugin itself, point Claude Code at your working copy inst
 
 ## Configuration
 
-The MCP server installed with the plugin uses **OAuth** — there's nothing to configure in this plugin's settings. On first tool use, your browser opens `auth-qa.qencode.com` for consent and the token is persisted locally by Claude Code.
+The MCP server installed with the plugin uses **OAuth** — there's nothing to configure in this plugin's settings. On first tool use, your browser opens `auth.qencode.com` for consent and the token is persisted locally by Claude Code.
 
 ### HTTP fallback (no MCP)
 

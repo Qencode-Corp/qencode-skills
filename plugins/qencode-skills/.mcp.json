@@ -1,6 +1,6 @@
 {
   "qencode": {
     "type": "http",
-    "url": "https://mcp-qa.qencode.com/mcp"
+    "url": "https://mcp.qencode.com/mcp"
   }
 }
