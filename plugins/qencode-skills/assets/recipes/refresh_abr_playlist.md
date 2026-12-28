@@ -77,7 +77,7 @@ See `assets/recipes/callbacks.md` for the full callback shape.
 
 ### Via polling
 
-If you can't expose a callback endpoint, periodically call `mcp__qencode__get_job_status` (or `POST /v1/status`). The same `videos[]` array updates as renditions land.
+If you can't expose a callback endpoint, periodically call `mcp__plugin_qencode-skills_qencode__get_job_status` (or `POST /v1/status`). The same `videos[]` array updates as renditions land.
 
 ## DASH variant
 
