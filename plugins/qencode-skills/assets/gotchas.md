@@ -55,7 +55,7 @@ Everything about `destination` (per-provider params, omitted-destination behavio
 
 ## 8. Polling cadence
 
-The `/v1/status` endpoint is rate-limited per project. For long jobs, poll at increasing intervals: 5s → 15s → 30s → 60s. The `qencode-mcp` `wait_for_job` tool implements this back-off automatically.
+The `/v1/status` endpoint is rate-limited per project. For long jobs, poll at increasing intervals: 5s → 15s → 30s → 60s. `http_fallback.py wait` backs off by itself; on the MCP path, pause between `get_job_status` calls yourself.
 
 ## 9. Callbacks fire on each subtask only if you ask
 

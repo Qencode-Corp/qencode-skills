@@ -12,15 +12,15 @@ You submit a transcoding job and return the task_token + status_url. You do **no
 
 This skill prefers the MCP server but falls back cleanly to raw HTTP.
 
-1. **MCP path (preferred).** If the `qencode` MCP server is connected (auth via OAuth, no API key needed in this plugin), use the `mcp__qencode__start_encode2_raw` tool, passing the **inner** transcoding params (the `query.*` contents — `source`, `format`, `encoder_version`, etc.). The MCP server's client auto-wraps so passing wrapped JSON also works, but inner is safer.
+1. **MCP path (preferred).** If the `qencode` MCP server is connected (auth via OAuth, no API key needed in this plugin), use the `mcp__plugin_qencode-skills_qencode__start_encode2_raw` tool, passing the **inner** transcoding params (the `query.*` contents — `source`, `format`, `encoder_version`, etc.). The MCP server's client auto-wraps so passing wrapped JSON also works, but inner is safer.
 
-   - Tool name: `mcp__qencode__start_encode2_raw`
+   - Tool name: `mcp__plugin_qencode-skills_qencode__start_encode2_raw`. The plugin's own server names its tools `mcp__plugin_qencode-skills_qencode__<tool>`. The same tools can carry another prefix, for example `mcp__qencode__*` when the user added the server by hand, or a connector's own prefix. Match on the end of the name, not the prefix.
    - Args: `query` (object) — either `{"source":..., "format":[...]}` or `{"query": {...}}`. Both shapes accepted. `payload` (string, optional).
    - Returns: `{"task_token": "...", "status_url": "...", "upload_url": "..."}`
 
-   The `mcp__qencode__transcode_video` tool also works but expects `(source, outputs[])` separately — only convenient when the user gave a plain source URL with no `query`-level options (no stitching, no `encoder_version` override, etc.). Prefer `start_encode2_raw` when you already have a composed query.
+   The `mcp__plugin_qencode-skills_qencode__transcode_video` tool also works but expects `(source, outputs[])` separately — only convenient when the user gave a plain source URL with no `query`-level options (no stitching, no `encoder_version` override, etc.). Prefer `start_encode2_raw` when you already have a composed query.
 
-2. **HTTP fallback.** If the MCP server isn't connected (no `mcp__qencode__*` tools available in this session), use `${CLAUDE_PLUGIN_ROOT}/scripts/http_fallback.py`. It requires `QENCODE_API_KEY` in the environment.
+2. **HTTP fallback.** If the MCP server isn't connected (see step 2 of the workflow for how to tell), use `${CLAUDE_PLUGIN_ROOT}/scripts/http_fallback.py`. It requires `QENCODE_API_KEY` in the environment.
 
    ```bash
    echo '<the {"query": {...}} JSON>' \
@@ -37,8 +37,10 @@ This skill prefers the MCP server but falls back cleanly to raw HTTP.
    - The user described the job in natural language — invoke `qencode-build-query` first, then continue with the resulting JSON.
 
 2. **Pick the path.**
-   - Check whether tools matching `mcp__qencode__*` are available in this session.
-   - If yes → MCP path. If no → HTTP fallback path.
+   - Look for a tool whose name ends in `start_encode2_raw`, normally `mcp__plugin_qencode-skills_qencode__start_encode2_raw`. If tools are loaded on demand in this session, search for `start_encode2_raw` first: a tool that isn't loaded yet is still available.
+   - Found → MCP path.
+   - Not found, but the `qencode` server is listed as needing sign-in (or only offers an `authenticate` tool) → ask the user to sign in: `/mcp`, then the `qencode` server, then Authenticate. Use the HTTP fallback only if they prefer it.
+   - Not found at all → HTTP fallback path.
    - Mention to the user which path you're using (one short line is enough).
 
 3. **Submit.** Run the chosen path. Both return the same shape — `task_token` and `status_url`.
