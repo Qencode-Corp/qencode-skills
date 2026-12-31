@@ -99,7 +99,7 @@ query = QUERY.replace('{cpix_request}', cpix_b64)
 task.custom_start(query)
 ```
 
-A full example lives at: https://github.com/qencode-dev/qencode-api-python-client/blob/master/sample-code/drm/buydrm/buydrm_widevine_playready.py
+A full example lives at: https://github.com/Qencode-Corp/qencode-api-python-client/blob/master/sample-code/drm/buydrm/buydrm_widevine_playready.py
 
 ## Step 4 — Player config
 
